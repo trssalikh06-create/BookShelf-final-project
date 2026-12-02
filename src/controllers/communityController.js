@@ -1,0 +1,11 @@
+import * as service from "../services/communityService.js";
+export const reviews = async (req,res) => res.json(await service.listReviews(req.params.bookId, req.user));
+export const saveReview = async (req,res) => res.status(201).json(await service.saveReview(req.user.id, req.params.bookId, req.body));
+export const deleteReview = async (req,res) => res.json(await service.removeReview(req.params.id, req.user));
+export const allReviews = async (req,res) => res.json(await service.allReviews());
+export const moderateReview = async (req,res) => res.json(await service.moderateReview(req.params.id, req.body.approved === true));
+export const contact = async (req,res) => res.status(201).json(await service.createContact(req.body));
+export const contacts = async (req,res) => res.json(await service.listContacts());
+export const readContact = async (req,res) => res.json(await service.markContactRead(req.params.id));
+export const archiveLoans = async (req,res) => res.json(await service.archiveEligibleLoans());
+export const loanArchive = async (req,res) => res.json(await service.listLoanArchive());

@@ -1,0 +1,15 @@
+import { Router } from "express";
+import * as c from "../controllers/communityController.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
+const router = Router();
+router.get("/books/:bookId/reviews", c.reviews);
+router.post("/books/:bookId/reviews", requireAuth, c.saveReview);
+router.delete("/reviews/:id", requireAuth, c.deleteReview);
+router.get("/admin/reviews", requireAuth, requireRole("admin"), c.allReviews);
+router.patch("/admin/reviews/:id", requireAuth, requireRole("admin"), c.moderateReview);
+router.post("/contacts", c.contact);
+router.get("/admin/contacts", requireAuth, requireRole("admin"), c.contacts);
+router.patch("/admin/contacts/:id/read", requireAuth, requireRole("admin"), c.readContact);
+router.post("/admin/loans/archive", requireAuth, requireRole("admin"), c.archiveLoans);
+router.get("/admin/loans/archive", requireAuth, requireRole("admin"), c.loanArchive);
+export default router;

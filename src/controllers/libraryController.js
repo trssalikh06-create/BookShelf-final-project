@@ -1,0 +1,16 @@
+import * as service from "../services/libraryService.js";
+export const authors = async (req, res) => res.json(await service.listAuthors());
+export const createAuthor = async (req, res) => res.status(201).json(await service.createAuthor(req.body));
+export const updateAuthor = async (req, res) => res.json(await service.updateAuthor(req.params.id, req.body));
+export const deleteAuthor = async (req, res) => res.json(await service.deleteAuthor(req.params.id));
+export const genres = async (req, res) => res.json(await service.listGenres());
+export const createGenre = async (req, res) => res.status(201).json(await service.createGenre(req.body));
+export const updateGenre = async (req, res) => res.json(await service.updateGenre(req.params.id, req.body));
+export const deleteGenre = async (req, res) => res.json(await service.deleteGenre(req.params.id));
+export const createLoan = async (req, res) => res.status(201).json(await service.createLoan(req.user.id, req.body.bookId));
+export const myLoans = async (req, res) => res.json(await service.listMyLoans(req.user.id));
+export const returnLoan = async (req, res) => res.json(await service.returnLoan(req.params.id, req.user));
+export const allLoans = async (req, res) => res.json(await service.listAllLoans());
+export const stats = async (req, res) => res.json(await service.dashboardStats());
+export const users = async (req, res) => res.json(await service.listUsers());
+export const changeRole = async (req, res) => res.json(await service.changeUserRole(req.params.id, req.body.role, req.user.id));

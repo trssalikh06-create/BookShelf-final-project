@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>BookShelf — библиотека знаний</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>Book<span class="gold">Shelf</span><small>LIBRARY SPACE</small></span></a>
+      <div class="side-label">МЕНЮ</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Обзор</button>
+      <button class="nav-item" data-view="catalog"><span>▤</span> Каталог книг</button>
+      <button class="nav-item" data-view="loans"><span>↗</span> Мои выдачи</button>
+      <button class="nav-item" data-view="contacts"><span>✉</span> Контакты</button>
+      <button class="nav-item profile-link hidden" data-view="profile"><span>♙</span> Мой профиль</button>
+      <div class="side-label side-label-gap">УПРАВЛЕНИЕ</div>
+      <button class="nav-item admin-only hidden" data-view="admin"><span>▦</span> Администрирование</button>
+      <div class="sidebar-bottom">
+        <div class="quote-mark">“</div>
+        <p>Книга — это мечта, которую вы держите в руках.</p>
+        <span>NEIL GAIMAN</span>
+        <div class="side-footer">© 2026 BOOKSHELF</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">Book<span class="gold">Shelf</span></div>
+        <div class="crumb">Библиотека <span>/</span> <b id="crumbTitle">Обзор</b></div>
+        <div class="top-actions">
+          <span class="online-dot"></span><span class="online-text">Библиотека онлайн</span>
+          <button id="authButton" class="btn btn-outline">Войти</button>
+          <div id="userChip" class="user-chip hidden"><span class="avatar" id="avatarLetter">U</span><span id="userNameTop">Пользователь</span><button id="logoutButton" class="icon-btn" title="Выйти">↪</button></div>
+        </div>
+      </header>
+
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="spark">✦</span> МИР ИСТОРИЙ ЖДЁТ ВАС</div>
+            <h1>Откройте следующую<br><em>главу своей жизни.</em></h1>
+            <p>Исследуйте коллекцию книг, находите вдохновение и берите любимые истории с собой.</p>
+            <button class="btn btn-gold" data-go="catalog">Исследовать каталог <span>↗</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="book-stack">
+              <div class="book book-back"><span>THE ART OF<br>READING</span></div>
+              <div class="book book-mid"><span>WISDOM<br>OF WORDS</span></div>
+              <div class="book book-front"><small>BOOKSHELF EDITION</small><strong>THE<br>GREAT<br>GATSBY</strong><i>F. SCOTT FITZGERALD</i></div>
+            </div>
+            <div class="floating-note">✦ <span>Время для новой истории</span></div>
+          </div>
+          <div class="hero-index">01 <span>/ 04</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▤</div><div><span>Книг в каталоге</span><strong id="statBooks">—</strong><small>Коллекция библиотеки</small></div></article>
+          <article class="stat-card"><div class="stat-icon amber">♙</div><div><span>Читателей</span><strong id="statUsers">—</strong><small>Наше сообщество</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">↗</div><div><span>Активных выдач</span><strong id="statLoans">—</strong><small>Книги сейчас у читателей</small></div></article>
+          <article class="stat-card"><div class="stat-icon blue">✎</div><div><span>Авторов</span><strong id="statAuthors">—</strong><small>Голоса литературы</small></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">ВЫБОР БИБЛИОТЕКИ</div><h2>Книги, которые стоит открыть</h2></div><button class="text-link" data-go="catalog">Весь каталог <span>→</span></button></div>
+        <div id="featuredBooks" class="book-grid"></div>
+      </section>
+
+      <section id="catalogView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">КОЛЛЕКЦИЯ BOOKSHELF</div><h1>Каталог <em>книг</em></h1><p>Найдите историю, которая останется с вами.</p></div><button id="addBookButton" class="btn btn-gold admin-only hidden">＋ Добавить книгу</button></div>
+        <div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Название книги, автор или жанр..."></label><select id="genreFilter"><option value="">Все жанры</option></select><span id="bookCount" class="result-count"></span></div>
+        <div id="catalogBooks" class="book-grid"></div>
+      </section>
+
+      <section id="loansView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">ВАША ЧИТАТЕЛЬСКАЯ ПОЛКА</div><h1>Мои <em>выдачи</em></h1><p>Следите за книгами, которые сейчас читаете.</p></div></div>
+        <div id="loansContent"></div>
+      </section>
+
+      <section id="profileView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1>Мой <em>профиль</em></h1><p>Данные вашей учётной записи BookShelf.</p></div></div>
+        <div id="profileContent"></div>
+      </section>
+
+      <section id="contactsView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">МЫ НА СВЯЗИ</div><h1>Контакты <em>BookShelf</em></h1><p>Есть вопрос или предложение? Напишите нам.</p></div></div>
+        <div class="contact-panel"><div><h2>Связаться с библиотекой</h2><p>Оставьте сообщение через форму. Владелец сайта сможет прочитать его в панели администратора.</p><p><b>Email:</b> bookshelf@example.com</p></div><form id="contactForm" class="contact-form"><label class="field"><span>Ваше имя</span><input name="name" required maxlength="100"></label><label class="field"><span>Email для ответа</span><input name="email" type="email" required></label><label class="field"><span>Тема</span><input name="subject" required maxlength="150"></label><label class="field"><span>Сообщение</span><textarea name="message" required minlength="10" maxlength="4000"></textarea></label><button class="btn btn-gold">Отправить сообщение →</button></form></div>
+      </section>
+
+      <section id="adminView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">BOOKSHELF CONTROL CENTER</div><h1>Панель <em>управления</em></h1><p>Управление библиотекой и читательским сообществом.</p></div></div>
+        <div class="admin-tabs"><button class="tab active" data-admin-tab="books">Книги</button><button class="tab" data-admin-tab="loans">Выдачи</button><button class="tab" data-admin-tab="users">Пользователи</button><button class="tab" data-admin-tab="authors">Авторы</button><button class="tab" data-admin-tab="genres">Жанры</button><button class="tab" data-admin-tab="reviews">Отзывы</button><button class="tab" data-admin-tab="contacts">Сообщения</button><button class="tab" data-admin-tab="archive">Архив</button></div>
+        <div id="adminContent"></div>
+      </section>
+
+      <footer class="footer"><span>BOOKSHELF <b>✦</b> ЧИТАЙТЕ. ОТКРЫВАЙТЕ. ВДОХНОВЛЯЙТЕСЬ.</span><span>Создано для любознательных</span></footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close>×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
