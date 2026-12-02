@@ -257,10 +257,32 @@ async function loadBookReviews(bookId) {
 
 function readerModal(id) {
   const book = books.find((item) => item.id === id);
-  if (!book?.ebookPath) return toast("Электронный файл не найден", "error");
-  openModal(`<div class="reader-heading"><h2>${escapeHtml(book.title)}</h2><a class="btn btn-outline" href="${API}/books/${id}/ebook/download" target="_blank" rel="noopener">Скачать PDF</a></div><iframe class="pdf-reader" title="Чтение: ${escapeHtml(book.title)}" src="${API}/books/${id}/ebook"></iframe>`);
-}
 
+  if (!book || !book.hasEbook) {
+    return toast("Электронный файл не найден", "error");
+  }
+
+  openModal(`
+    <div class="reader-heading">
+      <h2>${escapeHtml(book.title)}</h2>
+
+      <a
+        class="btn btn-outline"
+        href="${API}/books/${encodeURIComponent(id)}/ebook/download"
+        target="_blank"
+        rel="noopener"
+      >
+        Скачать PDF
+      </a>
+    </div>
+
+    <iframe
+      class="pdf-reader"
+      title="Чтение: ${escapeHtml(book.title)}"
+      src="${API}/books/${encodeURIComponent(id)}/ebook"
+    ></iframe>
+  `);
+}
 async function borrowBook(id) {
   if (!currentUser) return authModal("login");
   try {
